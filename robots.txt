@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://elitepestcontrolmelbourne.com.au/sitemap.xml
