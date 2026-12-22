@@ -68,7 +68,6 @@ summary::-webkit-details-marker{display:none}
 summary::after{content:"+";position:absolute;right:6px;top:50%;transform:translateY(-50%);font-size:1.6rem;line-height:1}
 details[open] summary::after{content:"\2013"}
 details p{padding:0 24px 18px 0;color:var(--soft)}
-#suburbs{columns:2;padding-left:1.1em;margin-top:18px}
 
 /* quote */
 .quote{background:var(--yellow)}
@@ -221,3 +220,39 @@ footer p{color:#c9c7bc}
  .svc{padding-block:36px 44px}
 }
 @media(min-width:1200px){.wrap{max-width:min(1240px,92vw)}}
+
+.book :focus-visible,footer :focus-visible{outline-color:var(--yellow)}
+
+/* suburbs */
+.areas{background:#f4f3ec}
+#suburbs{list-style:none;padding:0;margin-top:22px;display:grid;grid-template-columns:repeat(auto-fill,minmax(145px,1fr));gap:8px}
+#suburbs li{background:#fff;border:1px solid var(--line);border-radius:6px;padding:10px 8px;text-align:center}
+
+/* booking banner */
+.book-in{background:#c2191f;color:#fff;border-radius:6px;padding:28px 22px;display:grid;gap:14px}
+.book-in .cta{margin-top:4px}
+.btn.w{background:transparent;border-color:#fff}.btn.w:hover{background:rgba(255,255,255,.14)}
+
+/* footer contact row */
+footer .about{margin-top:12px;max-width:44em}
+.reach{margin:0 0 24px;border-block:1px solid #45433b;display:grid}
+.reach div{padding:14px 0}.reach dt{color:var(--yellow);font-weight:700}.reach dd{margin:0;overflow-wrap:anywhere}
+
+/* side quote tab: only where there is a margin for it */
+.tab{display:none}
+@media(min-width:880px){
+ .book-in{grid-template-columns:1fr 1.3fr auto;align-items:center;gap:32px;padding:28px 32px}
+ .book-in .cta{display:grid;margin:0}
+ .reach{grid-template-columns:repeat(3,1fr)}
+}
+@media(min-width:1200px){.tab{display:block;position:fixed;z-index:16;right:0;top:42%;writing-mode:vertical-rl;background:#c2191f;color:#fff;font-weight:700;text-decoration:none;padding:18px 9px;border-radius:6px 0 0 6px}.tab:hover{background:#a01218}}
+.steps li{align-content:start}
+
+/* job photos and videos */
+.shots{list-style:none;padding:0;margin:22px 0 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 12px}
+.shots figure{margin:0}
+.shots img,.shots video{display:block;width:100%;height:auto;aspect-ratio:3/4;object-fit:cover;border-radius:6px;background:var(--ink)}
+.shots figcaption{margin-top:8px;font-size:.95rem;line-height:1.35;color:var(--soft)}
+.shots a{display:block;font-weight:700}.shots a span{display:block;margin-top:8px;line-height:1.3}
+@media(min-width:680px){.shots{gap:24px 20px}.shots.n4{grid-template-columns:repeat(4,minmax(0,1fr))}.shots.n3{grid-template-columns:repeat(3,minmax(0,1fr));max-width:930px}.shots.n2{max-width:613px}}
+.shots.n1{grid-template-columns:minmax(0,300px)}

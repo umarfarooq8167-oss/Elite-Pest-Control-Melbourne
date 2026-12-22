@@ -15,7 +15,7 @@
   // Licence number and suburbs from settings.js
   if (S.licence) all("[data-licence]").forEach(function (e) { e.textContent = " Pest control licence no. " + S.licence + "."; });
   var subs = (S.suburbs || "").split(",").map(function (x) { return x.trim(); }).filter(Boolean), sl = $("#suburbs");
-  if (subs.length && sl) { subs.forEach(function (x) { var li = document.createElement("li"); li.textContent = x; sl.appendChild(li); }); sl.hidden = false; }
+  if (subs.length && sl) { sl.textContent = ""; subs.forEach(function (x) { var li = document.createElement("li"); li.textContent = x; sl.appendChild(li); }); sl.hidden = false; }
 
   // Email address from settings.js
   var MAIL = (S.email || "").trim() || "info@elitepestcontrolmelbourne.com.au";
@@ -38,6 +38,16 @@
     tags.forEach(function (x) { x.setAttribute("aria-pressed", x === b); });
     all(".bugs li").forEach(function (li) { li.hidden = !!b.dataset.tag && li.dataset.tags.split(" ").indexOf(b.dataset.tag) < 0; });
   }); });
+
+  // Job videos: silent, start when scrolled into view, unless the visitor prefers less motion
+  if ("IntersectionObserver" in window && !matchMedia("(prefers-reduced-motion:reduce)").matches) {
+    var io = new IntersectionObserver(function (es) { es.forEach(function (x) {
+      if (!x.isIntersecting) return;
+      io.unobserve(x.target); x.target.muted = true;
+      var p = x.target.play(); if (p) p.catch(function () {});
+    }); }, { threshold: 0.4 });
+    all(".shots video").forEach(function (v) { io.observe(v); });
+  }
 
   // Count call, text and email taps
   document.addEventListener("click", function (e) {

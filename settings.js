@@ -7,7 +7,7 @@ window.SITE = {
   licence: "",
 
   // Suburbs you cover, separated by commas. Example: "Epping, Craigieburn, Preston"
-  suburbs: "",
+  suburbs: "Melbourne CBD, Brunswick, Preston, Coburg, Essendon, Footscray, Sunshine, Werribee, Point Cook, Tarneit, Hoppers Crossing, Melton, Sunbury, Craigieburn, Epping, Reservoir, Box Hill, Doncaster, Ringwood, Croydon, Lilydale, Bayswater, Glen Waverley, Dandenong, Berwick, Pakenham, Frankston, Mornington, Brighton, St Kilda, Camberwell, Hawthorn, Eltham, Greensborough, Williamstown, Altona",
 
   // Round white badges. Change true to false to hide one you don't offer.
   badges: {
