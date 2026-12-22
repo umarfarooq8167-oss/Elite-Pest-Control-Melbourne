@@ -1,9 +1,10 @@
 # Elite Pest Control Melbourne
 
-Static website (no build step). Upload all files to the root of the repo.
+Static website, no build step. Upload everything in this folder, including the fonts folder, to the root of the repo.
+If the repo has a file called CNAME, keep it: it connects your domain.
 
-- index.html + one page per service (*-melbourne.html)
-- style.css, script.js, sitemap.xml, robots.txt
+## Edit first
+Open settings.js and fill in your email address, licence number, suburbs and Google Tag Manager ID. Every page updates.
 
-To do before launch: add the Victorian pest control licence number and the service-area suburbs (search for [insert] and [Add your suburbs here]).
-GitHub Pages: Settings > Pages > deploy from the main branch (root).
+## Events sent to Google Tag Manager
+call_click, text_click, email_click, quote_request
