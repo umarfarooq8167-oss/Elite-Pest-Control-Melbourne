@@ -199,3 +199,25 @@ footer p{color:#c9c7bc}
  .svc-top h1{font-size:2.75rem;max-width:18ch}
  .svc-top h1.long{font-size:2.4rem;max-width:22ch}
 }
+
+/* wider and more compact on laptops */
+@media(min-width:880px){
+ .top{height:60px}
+ .top .btn{min-height:40px;padding:6px 18px}
+ .svc-top .wrap{padding-block:22px 28px}
+ .svc-top h1{font-size:2.4rem;max-width:26ch}
+ .svc-top h1.long{font-size:2.2rem;max-width:26ch}
+ .svc-top .lead{max-width:40em;margin-top:10px}
+ .svc-top .cta{margin-top:16px}
+ .svc-top .big{font-size:170px}
+ .seals{padding-block:14px}
+ .seals li{max-width:96px}
+ section{padding-block:40px}
+ .urgent{padding-top:0}
+ h2{font-size:1.75rem}
+ .intro{max-width:none;margin-top:8px}
+ .list{margin-top:18px}
+ .list a{padding:10px 0}
+ .svc{padding-block:36px 44px}
+}
+@media(min-width:1200px){.wrap{max-width:min(1240px,92vw)}}

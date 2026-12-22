@@ -46,16 +46,4 @@
     if (h.indexOf("sms:") === 0) track("text_click");
     if (h.indexOf("mailto:") === 0) track("email_click");
   });
-
-  // Quote form opens email or Messages with the details filled in
-  all(".quote-form").forEach(function (f) {
-    f.addEventListener("submit", function (e) {
-      e.preventDefault();
-      var v = function (k) { return f.elements[k].value.trim(); }, by = (e.submitter && e.submitter.value) || "email";
-      var m = "Quote request\nName: " + v("name") + "\nPhone: " + v("phone") + "\nSuburb: " + v("suburb") + "\nService: " + v("service") + (v("details") ? "\nDetails: " + v("details") : "");
-      track("quote_request", { method: by, service: v("service") });
-      if (by === "email") { location.href = "mailto:" + MAIL + "?subject=" + encodeURIComponent("Quote request: " + v("service") + ", " + v("suburb")) + "&body=" + encodeURIComponent(m.replace(/\n/g, "\r\n")); return; }
-      location.href = "sms:+" + PHONE + "?&body=" + encodeURIComponent(m);
-    });
-  });
 })();
