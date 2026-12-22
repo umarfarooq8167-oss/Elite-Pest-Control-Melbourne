@@ -127,7 +127,7 @@ footer p{color:#c9c7bc}
 @media(min-width:600px) and (max-width:879px){.seals ul{padding-inline:96px}.seals li{width:calc((100% - 48px)/5)}}
 
 /* blinking call button */
-.ring{position:fixed;z-index:17;right:16px;bottom:calc(82px + env(safe-area-inset-bottom,0px));width:64px;height:64px;border-radius:50%;background:#d81e1e;display:grid;place-items:center;animation:ring 1.5s ease-in-out infinite}
+.ring{position:fixed;z-index:17;left:16px;bottom:calc(82px + env(safe-area-inset-bottom,0px));width:64px;height:64px;border-radius:50%;background:#d81e1e;display:grid;place-items:center;animation:ring 1.5s ease-in-out infinite}
 .ring svg{width:32px;height:32px}
 @keyframes ring{0%,100%{background:#d81e1e;box-shadow:0 0 0 0 rgba(216,30,30,.75)}50%{background:#ff5a4f;box-shadow:0 0 0 18px rgba(216,30,30,0)}}
 
@@ -145,7 +145,7 @@ footer p{color:#c9c7bc}
  footer ul{grid-template-columns:repeat(2,1fr)}
 }
 @media(min-width:880px){
- footer{padding-bottom:40px}.bar,#menu-btn{display:none}.ring{right:28px;bottom:28px}.seals ul{gap:34px}nav{display:flex}.top .btn{display:inline-flex;min-height:44px}
+ footer{padding-bottom:40px}.bar,#menu-btn{display:none}.ring{left:14px;bottom:28px}.seals ul{gap:34px}nav{display:flex}.top .btn{display:inline-flex;min-height:44px}
  .top{height:76px}
  section{padding-block:84px}
  .list{display:grid;grid-template-columns:1fr 1fr;column-gap:52px}
