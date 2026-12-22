@@ -125,7 +125,7 @@ footer p{color:#c9c7bc}
 .seals li{width:calc((100% - 24px)/3);max-width:150px}
 .seals svg{display:block;width:100%;height:auto;fill:var(--ink)}
 
-@media(min-width:600px) and (max-width:959px){.seals ul{padding-inline:96px}.seals li{width:calc((100% - 48px)/5)}}
+@media(min-width:600px) and (max-width:879px){.seals ul{padding-inline:96px}.seals li{width:calc((100% - 48px)/5)}}
 
 /* blinking call button */
 .ring{position:fixed;z-index:17;right:16px;bottom:calc(82px + env(safe-area-inset-bottom,0px));width:64px;height:64px;border-radius:50%;background:#d81e1e;display:grid;place-items:center;animation:ring 1.5s ease-in-out infinite}
@@ -145,7 +145,7 @@ footer p{color:#c9c7bc}
  .send{grid-template-columns:1fr 1fr}
  footer ul{grid-template-columns:repeat(2,1fr)}
 }
-@media(min-width:960px){
+@media(min-width:880px){
  footer{padding-bottom:40px}.bar,#menu-btn{display:none}.ring{right:28px;bottom:28px}.seals ul{gap:34px}nav{display:flex}.top .btn{display:inline-flex;min-height:44px}
  .top{height:76px}
  section{padding-block:84px}
@@ -161,3 +161,41 @@ footer p{color:#c9c7bc}
  footer ul{grid-template-columns:repeat(4,1fr)}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.ring{animation:none}}
+
+/* laptop and desktop sizing: phones are not affected */
+@media(min-width:880px){
+ body{font-size:1rem}
+ .wrap{max-width:1080px}
+ h2{font-size:2rem}
+ h3{font-size:1.125rem}
+ .svc-top h1{font-size:2.75rem;max-width:18ch}
+ .svc-top h1.long{font-size:2.4rem;max-width:22ch}
+ .svc-top .lead{font-size:1.0625rem}
+ .svc-top .wrap{padding-block:22px 36px}
+ .svc-top .big{font-size:210px}
+ .crumb{margin-bottom:14px}
+ .top{height:66px}
+ .top .btn{white-space:nowrap}
+ nav{gap:20px;white-space:nowrap}
+ .btn{min-height:46px;padding:8px 20px}
+ section{padding-block:56px}
+ .urgent{padding-top:0}
+ .urgent .wrap{padding-top:36px}
+ .urgent ul{font-size:1.0625rem}
+ .seals{padding-block:20px}
+ .seals li{max-width:112px}
+ .list a{grid-template-columns:44px 1fr;column-gap:16px;padding:13px 0}
+ .list .ico{font-size:40px}
+ .bugs li{grid-template-columns:72px minmax(0,1fr)}
+ .bugs .ico{font-size:68px}
+ .bugs h2{font-size:1.35rem}
+ .quote-form h2{font-size:1.4rem}
+ input,select,textarea{min-height:46px;font-size:1rem;padding:8px 12px}
+ .svc{grid-template-columns:minmax(0,1fr) 360px;gap:56px;padding-block:44px 56px}
+ .svc aside{top:86px}
+ .ring{width:56px;height:56px}
+}
+@media(min-width:600px) and (max-width:879px){
+ .svc-top h1{font-size:2.75rem;max-width:18ch}
+ .svc-top h1.long{font-size:2.4rem;max-width:22ch}
+}
