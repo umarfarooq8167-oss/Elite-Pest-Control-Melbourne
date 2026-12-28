@@ -256,3 +256,4 @@ footer .about{margin-top:12px;max-width:44em}
 .shots a{display:block;font-weight:700}.shots a span{display:block;margin-top:8px;line-height:1.3}
 @media(min-width:680px){.shots{gap:24px 20px}.shots.n4{grid-template-columns:repeat(4,minmax(0,1fr))}.shots.n3{grid-template-columns:repeat(3,minmax(0,1fr));max-width:930px}.shots.n2{max-width:613px}}
 .shots.n1{grid-template-columns:minmax(0,300px)}
+.shots .wide{grid-column:span 2}.shots .wide img{aspect-ratio:1.555}
