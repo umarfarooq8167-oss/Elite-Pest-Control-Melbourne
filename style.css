@@ -257,3 +257,13 @@ footer .about{margin-top:12px;max-width:44em}
 @media(min-width:680px){.shots{gap:24px 20px}.shots.n4{grid-template-columns:repeat(4,minmax(0,1fr))}.shots.n3{grid-template-columns:repeat(3,minmax(0,1fr));max-width:930px}.shots.n2{max-width:613px}}
 .shots.n1{grid-template-columns:minmax(0,300px)}
 .shots .wide{grid-column:span 2}.shots .wide img{aspect-ratio:1.555}
+/* Service photo cards */
+.list.cards{border-top:0;display:grid;gap:16px;margin-top:22px}
+.list.cards a{grid-template-columns:34% 1fr;gap:0;align-items:stretch;padding:0;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#fff;box-shadow:0 2px 10px rgba(28,27,23,.08);color:var(--ink)}
+.list.cards img{width:100%;height:100%;min-height:150px;object-fit:cover;display:block}
+.list.cards div{padding:16px 16px 18px;display:flex;flex-direction:column;justify-content:center}
+.list.cards h3{font-size:1.15rem;line-height:1.2}
+.list.cards p{margin-top:6px}
+.list.cards .more{margin-top:10px;color:#b3141a;font-weight:700;font-size:1rem}
+.list.cards a:hover h3{text-decoration:none}.list.cards a:hover .more{text-decoration:underline}
+@media(min-width:880px){.list.cards{grid-template-columns:1fr 1fr;column-gap:20px}}
