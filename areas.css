@@ -1,0 +1,8 @@
+.area-links{list-style:none;padding:0;margin-top:22px;display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:8px}
+.area-links a{display:flex;flex-direction:column;justify-content:center;min-height:48px;height:100%;background:#fff;border:1px solid var(--line);border-radius:6px;padding:10px 8px;text-align:center;text-decoration:none;font-weight:700}
+.area-links a:hover{border-color:var(--ink);text-decoration:underline}
+.area-links a span{display:block;font-weight:400;font-size:.85rem;color:var(--soft)}
+.areas h2 a{text-decoration:none}.areas h2 a:hover{text-decoration:underline}
+.svc .body p+p{margin-top:12px}.svc .body h2+p{margin-top:14px}.svc .body ul+p{margin-top:14px}
+.check.signs a{color:inherit}
+footer .foot-areas{margin-top:14px}

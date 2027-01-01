@@ -15,7 +15,11 @@
   // Licence number and suburbs from settings.js
   if (S.licence) all("[data-licence]").forEach(function (e) { e.textContent = " Pest control licence no. " + S.licence + "."; });
   var subs = (S.suburbs || "").split(",").map(function (x) { return x.trim(); }).filter(Boolean), sl = $("#suburbs");
-  if (subs.length && sl) { sl.textContent = ""; subs.forEach(function (x) { var li = document.createElement("li"); li.textContent = x; sl.appendChild(li); }); sl.hidden = false; }
+  if (subs.length && sl) { sl.textContent = ""; subs.forEach(function (x) { var li = document.createElement("li"), pg = (S.suburbPages || {})[x];
+    if (pg) { var a = document.createElement("a"); a.href = pg; a.textContent = x; li.appendChild(a); } else li.textContent = x;
+    sl.appendChild(li); }); sl.hidden = false;
+    var more = document.createElement("p"); more.className = "intro"; more.style.marginTop = "18px";
+    more.innerHTML = '<a href="pest-control-areas-melbourne.html">See every suburb we cover, by council</a>'; sl.parentNode.insertBefore(more, sl.nextSibling); }
 
   // Email address from settings.js
   var MAIL = (S.email || "").trim() || "info@elitepestcontrolmelbourne.com.au";
