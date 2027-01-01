@@ -267,3 +267,6 @@ footer .about{margin-top:12px;max-width:44em}
 .list.cards .more{margin-top:10px;color:#b3141a;font-weight:700;font-size:1rem}
 .list.cards a:hover h3{text-decoration:none}.list.cards a:hover .more{text-decoration:underline}
 @media(min-width:880px){.list.cards{grid-template-columns:1fr 1fr;column-gap:20px}}
+/* Quote form after the badges on every page */
+.svc.one{grid-template-columns:minmax(0,1fr)}
+.svc.one .body{max-width:860px}
