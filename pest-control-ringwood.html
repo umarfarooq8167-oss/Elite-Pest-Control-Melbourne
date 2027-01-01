@@ -43,7 +43,7 @@
 <label>Suburb<input name="suburb" required autocomplete="address-level2" value="Ringwood"></label>
 <label>What do you need help with?<select name="service"><option>Bee Control</option><option>Wasp &amp; Hornet Control</option><option>Bed Bugs, Fleas, Cockroaches &amp; Silverfish</option><option>Rodent Control</option><option>General Pest Control</option><option>General Pest Inspection</option><option>Bird Proofing</option><option>Possum Exclusion</option><option selected>Not sure</option></select></label>
 <label>Details (optional)<textarea name="details" rows="3" placeholder="Where is it? Any kids, pets or allergies?"></textarea></label>
-<input type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px"><div class="send"><button class="btn">Send my request</button></div>
+<input type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px"><div class="send"><button class="btn">Send my request</button><a class="btn line" href="sms:+61410998932" data-sms>Text my request</a></div>
 <p class="note">Your request comes straight to us. We reply with a written quote.</p><p class="note" id="sent" role="alert" hidden>Sorry, your request didn’t send. Please call or text <a href="tel:+61410998932">0410 998 932</a>.</p></form>
 <script data-cfasync="false">
 // Quote form: kept in the page so it works even if script.js does not load.
@@ -51,6 +51,16 @@
 (function () {
   var f = document.getElementById("quote"); if (!f) return;
   var DEF = "https://formsubmit.co/ajax/info@elitepestcontrolmelbourne.com.au";
+  // "Text my request": opens the customer's messages app to 0410 998 932 with the form details filled in.
+  var sms = f.querySelector("[data-sms]");
+  if (sms) sms.addEventListener("click", function () {
+    var g = function (k) { var el = f.elements[k]; return el ? el.value.trim() : ""; };
+    var body = "Quote request" + (g("name") ? "\nName: " + g("name") : "") + (g("suburb") ? "\nSuburb: " + g("suburb") : "") +
+      "\nService: " + g("service") + (g("details") ? "\nDetails: " + g("details") : "");
+    var ios = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+    sms.href = "sms:+61410998932" + (ios ? "&" : "?") + "body=" + encodeURIComponent(body);
+    (window.dataLayer = window.dataLayer || []).push({ event: "quote_request", page: location.pathname, method: "sms", service: g("service") });
+  });
   f.addEventListener("submit", function (e) {
     e.preventDefault(); e.stopImmediatePropagation();
     var v = function (k) { var el = f.elements[k]; return el ? el.value.trim() : ""; };
