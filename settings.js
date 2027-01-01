@@ -13,7 +13,7 @@ window.SITE = {
   badges: {
     emergency: true,    // 24/7 emergency service
     service: true,      // Changes to match the pest on each page
-    guarantee: true,    // 12 month seal-up guarantee
+    guarantee: true,    // 1 year guarantee
     insured: true,      // Licensed and insured
     priceBeat: true     // 10% price beat on written quotes
   },
