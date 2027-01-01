@@ -6,6 +6,10 @@ window.SITE = {
   // Your Victorian pest control licence number. Shows in the footer once filled in.
   licence: "",
 
+  // Where the quote form sends requests so they arrive by email without the visitor's own mail app.
+  // Leave empty and the form opens the visitor's email or messages app instead.
+  formEndpoint: "",
+
   // Suburbs you cover, separated by commas. Example: "Epping, Craigieburn, Preston"
   suburbs: "Melbourne CBD, Brunswick, Preston, Coburg, Essendon, Footscray, Sunshine, Werribee, Point Cook, Tarneit, Hoppers Crossing, Melton, Sunbury, Craigieburn, Epping, Reservoir, Box Hill, Doncaster, Ringwood, Croydon, Lilydale, Bayswater, Glen Waverley, Dandenong, Berwick, Pakenham, Frankston, Mornington, Brighton, St Kilda, Camberwell, Hawthorn, Eltham, Greensborough, Williamstown, Altona, Armadale, Ashburton, Balwyn, Balwyn North, Bayswater North, Blackburn, Blackburn North, Blackburn South, Boronia, Box Hill North, Box Hill South, Burwood, Burwood East, Canterbury, Croydon Hills, Croydon North, Croydon South, Deepdene, Ferntree Gully, Forest Hill, Glen Iris, Hawthorn East, Heathmont, Kew, Kew East, Kilsyth South, Knoxfield, Kooyong, Lysterfield, Malvern, Malvern East, Mitcham, Mont Albert, Mont Albert North, Nunawading, Prahran, Ringwood East, Ringwood North, Rowville, Sassafras, Scoresby, South Yarra, Surrey Hills, The Basin, Toorak, Upper Ferntree Gully, Vermont, Vermont South, Wantirna, Wantirna South, Warranwood, Windsor, Wonga Park",
 

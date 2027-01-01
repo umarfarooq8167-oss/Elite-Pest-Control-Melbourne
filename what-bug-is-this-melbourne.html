@@ -39,20 +39,48 @@
 <label>Suburb<input name="suburb" required autocomplete="address-level2"></label>
 <label>What do you need help with?<select name="service"><option>Bee Control</option><option>Wasp &amp; Hornet Control</option><option>Bed Bugs, Fleas, Cockroaches &amp; Silverfish</option><option>Rodent Control</option><option>General Pest Control</option><option>General Pest Inspection</option><option>Bird Proofing</option><option>Possum Exclusion</option><option selected>Not sure</option></select></label>
 <label>Details (optional)<textarea name="details" rows="3" placeholder="Where is it? Any kids, pets or allergies?"></textarea></label>
-<div class="send"><button class="btn" value="email">Send by email</button><button class="btn line" value="sms">Send by text</button></div>
-<p class="note">Your email or messages app opens with these details filled in. Nothing is sent until you press send there.</p><p class="note" id="sent" role="status" hidden>Nothing opened? Call <a href="tel:+61410998932">0410 998 932</a> or email <a href="mailto:info@elitepestcontrolmelbourne.com.au">info@elitepestcontrolmelbourne.com.au</a>.</p></form>
+<input type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px"><div class="send"><button class="btn" value="email">Send by email</button><button class="btn line" value="sms">Send by text</button></div>
+<p class="note" data-form-note>Your email or messages app opens with these details filled in. Nothing is sent until you press send there.</p><p class="note" id="sent" role="status" hidden>Nothing opened? Call <a href="tel:+61410998932">0410 998 932</a> or email <a href="mailto:info@elitepestcontrolmelbourne.com.au">info@elitepestcontrolmelbourne.com.au</a>.</p></form>
 <script data-cfasync="false">
-// Quote form: kept in the page so it works even if script.js does not load
-document.getElementById("quote").addEventListener("submit", function (e) {
-  e.preventDefault(); e.stopImmediatePropagation();
-  var f = this, v = function (k) { return f.elements[k].value.trim(); }, by = (e.submitter && e.submitter.value) || "email";
-  var mail = ((window.SITE || {}).email || "").trim() || "info@elitepestcontrolmelbourne.com.au";
-  var m = "Quote request\nName: " + v("name") + "\nPhone: " + v("phone") + "\nSuburb: " + v("suburb") + "\nService: " + v("service") + (v("details") ? "\nDetails: " + v("details") : "");
-  (window.dataLayer = window.dataLayer || []).push({ event: "quote_request", page: location.pathname, method: by, service: v("service") });
-  document.getElementById("sent").hidden = false;
-  location.href = by === "sms" ? "sms:+61410998932?&body=" + encodeURIComponent(m)
-    : "mailto:" + mail + "?subject=" + encodeURIComponent("Quote request: " + v("service") + ", " + v("suburb")) + "&body=" + encodeURIComponent(m.replace(/\n/g, "\r\n"));
-});
+// Quote form: kept in the page so it works even if script.js does not load.
+// With formEndpoint set in settings.js, requests are sent straight to the business email.
+(function () {
+  var f = document.getElementById("quote"); if (!f) return;
+  var end = function () { return (((window.SITE || {}).formEndpoint) || "").trim(); };
+  document.addEventListener("DOMContentLoaded", function () {
+    var n = f.querySelector("[data-form-note]");
+    if (end() && n) n.textContent = "Press Send by email and your request comes straight to us. We reply with a written quote.";
+  });
+  f.addEventListener("submit", function (e) {
+    e.preventDefault(); e.stopImmediatePropagation();
+    var v = function (k) { var el = f.elements[k]; return el ? el.value.trim() : ""; }, by = (e.submitter && e.submitter.value) || "email";
+    if (v("_honey")) return;
+    var mail = ((window.SITE || {}).email || "").trim() || "info@elitepestcontrolmelbourne.com.au";
+    var subj = "Quote request: " + v("service") + ", " + v("suburb");
+    var m = "Quote request\nName: " + v("name") + "\nPhone: " + v("phone") + "\nSuburb: " + v("suburb") + "\nService: " + v("service") + (v("details") ? "\nDetails: " + v("details") : "");
+    var dl = (window.dataLayer = window.dataLayer || []);
+    dl.push({ event: "quote_request", page: location.pathname, method: by, service: v("service") });
+    var open = function () {
+      document.getElementById("sent").hidden = false;
+      location.href = by === "sms" ? "sms:+61410998932?&body=" + encodeURIComponent(m)
+        : "mailto:" + mail + "?subject=" + encodeURIComponent(subj) + "&body=" + encodeURIComponent(m.replace(/\n/g, "\r\n"));
+    };
+    var url = end();
+    if (by === "sms" || !url || !window.fetch) return open();
+    var btns = f.querySelectorAll("button"), i;
+    for (i = 0; i < btns.length; i++) btns[i].disabled = true;
+    fetch(url, { method: "POST", headers: { "Content-Type": "application/json", "Accept": "application/json" },
+      body: JSON.stringify({ name: v("name"), phone: v("phone"), suburb: v("suburb"), service: v("service"), details: v("details"),
+        page: location.href, _subject: subj, _template: "table", _captcha: "false" }) })
+      .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) {
+        if (!r.ok || j.success === false || j.success === "false" || j.errors) throw new Error("not sent"); }); })
+      .then(function () {
+        dl.push({ event: "quote_sent", page: location.pathname, service: v("service") });
+        f.innerHTML = '<h2>Thanks, we have your request</h2><p>We’ll call or text you back with a written quote. Urgent? Call <a href="tel:+61410998932">0410 998 932</a>.</p>';
+      })
+      .catch(function () { for (i = 0; i < btns.length; i++) btns[i].disabled = false; open(); });
+  });
+})();
 </script></div></section>
 </main>
 <footer><div class="wrap"><strong>Elite Pest Control Melbourne</strong>
@@ -63,7 +91,7 @@ document.getElementById("quote").addEventListener("submit", function (e) {
 <a class="tab" href="#quote">Free quote</a>
 <a class="ring" href="tel:+61410998932" aria-label="Call now"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.600 21 3 13.400 3 4c0-.6.4-1 1-1h3.500c.6 0 1 .4 1 1 0 1.300.2 2.500.6 3.600.1.300 0 .7-.2 1z"/></svg></a>
 <div class="bar"><a href="tel:+61410998932">Call now</a><a href="sms:+61410998932">Text us</a><a href="#quote">Free quote</a></div>
-<script src="settings.js?v=8"></script>
+<script src="settings.js?v=9"></script>
 <script src="script.js?v=8"></script>
 </body>
 </html>
