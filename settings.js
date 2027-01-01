@@ -117,5 +117,5 @@ window.SITE = {
   },
 
   // Google Tag Manager ID. Example: "GTM-ABC1234". Leave empty if you add the tag another way.
-  gtm: ""
+  gtm: "GTM-TDDXNLM5"
 };
