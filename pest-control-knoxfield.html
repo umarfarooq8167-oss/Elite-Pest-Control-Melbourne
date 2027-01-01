@@ -49,36 +49,26 @@
 <label>Suburb<input name="suburb" required autocomplete="address-level2" value="Knoxfield"></label>
 <label>What do you need help with?<select name="service"><option>Bee Control</option><option>Wasp &amp; Hornet Control</option><option>Bed Bugs, Fleas, Cockroaches &amp; Silverfish</option><option>Rodent Control</option><option>General Pest Control</option><option>General Pest Inspection</option><option>Bird Proofing</option><option>Possum Exclusion</option><option selected>Not sure</option></select></label>
 <label>Details (optional)<textarea name="details" rows="3" placeholder="Where is it? Any kids, pets or allergies?"></textarea></label>
-<input type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px"><div class="send"><button class="btn" value="email">Send by email</button><button class="btn line" value="sms">Send by text</button></div>
-<p class="note" data-form-note>Your email or messages app opens with these details filled in. Nothing is sent until you press send there.</p><p class="note" id="sent" role="status" hidden>Nothing opened? Call <a href="tel:+61410998932">0410 998 932</a> or email <a href="mailto:info@elitepestcontrolmelbourne.com.au">info@elitepestcontrolmelbourne.com.au</a>.</p></form>
+<input type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px"><div class="send"><button class="btn">Send my request</button></div>
+<p class="note">Your request comes straight to us. We reply with a written quote.</p><p class="note" id="sent" role="alert" hidden>Sorry, your request didn’t send. Please call or text <a href="tel:+61410998932">0410 998 932</a>.</p></form>
 <script data-cfasync="false">
 // Quote form: kept in the page so it works even if script.js does not load.
-// With formEndpoint set in settings.js, requests are sent straight to the business email.
+// Requests are sent straight to the business email through the form service. No mail app opens.
 (function () {
   var f = document.getElementById("quote"); if (!f) return;
-  var end = function () { return (((window.SITE || {}).formEndpoint) || "").trim(); };
-  document.addEventListener("DOMContentLoaded", function () {
-    var n = f.querySelector("[data-form-note]");
-    if (end() && n) n.textContent = "Press Send by email and your request comes straight to us. We reply with a written quote.";
-  });
+  var DEF = "https://formsubmit.co/ajax/info@elitepestcontrolmelbourne.com.au";
   f.addEventListener("submit", function (e) {
     e.preventDefault(); e.stopImmediatePropagation();
-    var v = function (k) { var el = f.elements[k]; return el ? el.value.trim() : ""; }, by = (e.submitter && e.submitter.value) || "email";
+    var v = function (k) { var el = f.elements[k]; return el ? el.value.trim() : ""; };
     if (v("_honey")) return;
-    var mail = ((window.SITE || {}).email || "").trim() || "info@elitepestcontrolmelbourne.com.au";
+    var url = (((window.SITE || {}).formEndpoint) || "").trim() || DEF;
     var subj = "Quote request: " + v("service") + ", " + v("suburb");
-    var m = "Quote request\nName: " + v("name") + "\nPhone: " + v("phone") + "\nSuburb: " + v("suburb") + "\nService: " + v("service") + (v("details") ? "\nDetails: " + v("details") : "");
     var dl = (window.dataLayer = window.dataLayer || []);
-    dl.push({ event: "quote_request", page: location.pathname, method: by, service: v("service") });
-    var open = function () {
-      document.getElementById("sent").hidden = false;
-      location.href = by === "sms" ? "sms:+61410998932?&body=" + encodeURIComponent(m)
-        : "mailto:" + mail + "?subject=" + encodeURIComponent(subj) + "&body=" + encodeURIComponent(m.replace(/\n/g, "\r\n"));
-    };
-    var url = end();
-    if (by === "sms" || !url || !window.fetch) return open();
-    var btns = f.querySelectorAll("button"), i;
-    for (i = 0; i < btns.length; i++) btns[i].disabled = true;
+    dl.push({ event: "quote_request", page: location.pathname, method: "form", service: v("service") });
+    var err = document.getElementById("sent"), btn = f.querySelector("button");
+    err.hidden = true; btn.disabled = true; btn.textContent = "Sending…";
+    var fail = function () { btn.disabled = false; btn.textContent = "Send my request"; err.hidden = false; };
+    if (!window.fetch) return fail();
     fetch(url, { method: "POST", headers: { "Content-Type": "application/json", "Accept": "application/json" },
       body: JSON.stringify({ name: v("name"), phone: v("phone"), suburb: v("suburb"), service: v("service"), details: v("details"),
         page: location.href, _subject: subj, _template: "table", _captcha: "false" }) })
@@ -86,9 +76,10 @@
         if (!r.ok || j.success === false || j.success === "false" || j.errors) throw new Error("not sent"); }); })
       .then(function () {
         dl.push({ event: "quote_sent", page: location.pathname, service: v("service") });
-        f.innerHTML = '<h2>Thanks, we have your request</h2><p>We’ll call or text you back with a written quote. Urgent? Call <a href="tel:+61410998932">0410 998 932</a>.</p>';
+        f.innerHTML = '<h2>Thanks, we have your request</h2><p>We’ll call or text you back soon with a written quote. Urgent? Call <a href="tel:+61410998932">0410 998 932</a>.</p>';
+        f.scrollIntoView({ block: "center" });
       })
-      .catch(function () { for (i = 0; i < btns.length; i++) btns[i].disabled = false; open(); });
+      .catch(fail);
   });
 })();
 </script></aside></div>
@@ -96,6 +87,8 @@
 <section class="areas"><div class="wrap"><h2>Nearby suburbs we cover</h2><p class="intro">We also work across the City of Knox. Suburb not listed? <a href="tel:+61410998932">Call</a> or <a href="sms:+61410998932">message us</a> and we’ll tell you.</p><ul class="area-links"><li><a href="pest-control-rowville.html">Rowville</a></li><li><a href="pest-control-scoresby.html">Scoresby</a></li><li><a href="pest-control-ferntree-gully.html">Ferntree Gully</a></li><li><a href="pest-control-wantirna-south.html">Wantirna South</a></li></ul></div></section>
 <section class="book"><div class="wrap"><div class="book-in"><h2>Book pest control in Knoxfield</h2><p>Phone us day or night. Or send your suburb and what you’ve seen, and we’ll reply with a written quote.</p><div class="cta"><a class="btn y" href="tel:+61410998932">Call 0410 998 932</a><a class="btn w" href="#quote">Get a free quote</a></div></div></div></section>
 </main>
+<section class="quote talk"><div class="wrap"><h2>Talk to us now</h2><p style="margin-top:12px;max-width:32em">Call for urgent jobs, or send a photo and we’ll identify the problem.</p>
+<ul class="ways" style="max-width:640px"><li><a href="tel:+61410998932">Call <span>0410 998 932</span></a></li><li><a href="sms:+61410998932">Text <span>0410 998 932</span></a></li><li><a data-mailto href="mailto:info@elitepestcontrolmelbourne.com.au">Email <span>info@elitepestcontrolmelbourne.com.au</span></a></li></ul></div></section>
 <footer><div class="wrap"><strong>Elite Pest Control Melbourne</strong>
 <p class="about">Pest control for Melbourne homes and businesses, from wasps and bees to rodents, birds and possums. Every quote is in writing, with a 1 year guarantee on our work.</p>
 <ul><li><a href="bee-control-melbourne.html">Bee Control</a></li><li><a href="wasp-hornet-control-melbourne.html">Wasp &amp; Hornet Control</a></li><li><a href="bed-bugs-fleas-cockroaches-silverfish-melbourne.html">Bed Bugs, Fleas, Cockroaches &amp; Silverfish</a></li><li><a href="rodent-control-melbourne.html">Rodent Control</a></li><li><a href="general-pest-control-melbourne.html">General Pest Control</a></li><li><a href="general-pest-inspection-melbourne.html">General Pest Inspection</a></li><li><a href="bird-proofing-melbourne.html">Bird Proofing</a></li><li><a href="possum-exclusion-melbourne.html">Possum Exclusion</a></li><li><a href="what-bug-is-this-melbourne.html">What bug is this?</a></li></ul>
