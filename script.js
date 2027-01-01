@@ -61,3 +61,8 @@
     if (h.indexOf("mailto:") === 0) track("email_click");
   });
 })();
+(function () {
+  var y = String(new Date().getFullYear());
+  var els = document.querySelectorAll(".yr");
+  for (var i = 0; i < els.length; i++) els[i].textContent = y;
+})();
